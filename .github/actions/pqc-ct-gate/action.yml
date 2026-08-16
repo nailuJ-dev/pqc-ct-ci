@@ -1,0 +1,14 @@
+name: PQC constant-time gate
+description: Compare two timing sample files and fail on a high-risk regression
+inputs:
+  class-a:
+    required: true
+    description: Path to class A timing samples
+  class-b:
+    required: true
+    description: Path to class B timing samples
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: cargo run --release -p pqc-ct-cli -- analyze --class-a "${{ inputs.class-a }}" --class-b "${{ inputs.class-b }}" --fail-on-high
